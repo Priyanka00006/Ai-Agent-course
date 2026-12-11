@@ -20,3 +20,6 @@ build/
 .cache/
 
 /Dockerfile
+# Python virtual environment
+.venv/
+__pycache__/
