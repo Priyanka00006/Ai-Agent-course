@@ -1,3 +1,4 @@
+
 import chainlit as cl
 import dotenv
 from openai.types.responses import ResponseTextDeltaEvent
@@ -18,7 +19,6 @@ async def on_message(message: cl.Message):
 
     msg = cl.Message(content="")
     async for event in result.stream_events():
-        # Stream final message text to screen
         if event.type == "raw_response_event" and isinstance(
             event.data, ResponseTextDeltaEvent
         ):
@@ -35,9 +35,9 @@ async def on_message(message: cl.Message):
             with cl.Step(name=f"{event.data.item.name}", type="tool") as step:
                 step.input = event.data.item.arguments
                 print(
-                    f"\nTool call: {
-                        event.data.item.name} with args: {
-                        event.data.item.arguments}"
+                    f"\nTool call: {event.data.item.name} with args: {event.data.item.arguments}"
                 )
 
-    await msg.update()
+    await msg.send()
+
+
